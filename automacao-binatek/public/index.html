@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binatek | Rascunhos no Outlook</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap masthead">
+      <a class="brand" href="/" aria-label="Binatek, início"><span aria-hidden="true">B</span> Binatek</a>
+      <div class="connection">
+        <span id="outlook-status">Outlook ainda não verificado</span>
+        <button type="button" id="check" class="top-button">Verificar conexão</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1>Rascunhos no Outlook</h1>
+        <p>Carregue os contatos, revise a prévia e salve os rascunhos no Outlook clássico.</p>
+      </div>
+      <span class="mode">Ambiente de teste</span>
+    </section>
+    <section class="toolbar" aria-label="Operações">
+      <div class="controls">
+        <button id="upload" type="button">Carregar planilha</button>
+        <input type="file" id="file" accept=".xlsx" hidden>
+        <button id="sample" type="button">Usar planilha de teste</button>
+      </div>
+      <div class="controls">
+        <button id="stop" type="button" hidden>Interromper</button>
+        <button id="start" type="button" class="primary" disabled>Criar rascunhos no Outlook</button>
+      </div>
+      <p id="message" role="status">Selecione um arquivo Excel ou carregue os seis contatos de teste.</p>
+    </section>
+    <section class="metrics" aria-label="Status dos destinatários">
+      <div><span>Processados</span><strong id="processed">0</strong></div>
+      <div><span>Pendentes</span><strong id="pending">0</strong></div>
+      <div><span>Com erro</span><strong id="errors">0</strong></div>
+    </section>
+    <div class="workspace">
+      <section class="panel recipients" aria-labelledby="recipients-heading">
+        <header class="panel-header">
+          <h2 id="recipients-heading">Destinatários</h2>
+          <p id="filename">Nenhuma planilha carregada</p>
+        </header>
+        <ul id="contacts"></ul>
+      </section>
+      <section class="panel email" aria-labelledby="preview-heading">
+        <header class="panel-header">
+          <h2 id="preview-heading">Prévia do e-mail</h2>
+          <p id="preview-empty">Selecione um destinatário para visualizar o e-mail.</p>
+          <div id="details" hidden>
+            <h3 id="company"></h3>
+            <dl>
+              <dt>Para</dt><dd id="email"></dd>
+              <dt>Assunto</dt><dd id="subject"></dd>
+              <dt>Telefone</dt><dd id="phone"></dd>
+              <dt>Plano</dt><dd id="plan"></dd>
+            </dl>
+            <p id="issue" class="issue" hidden></p>
+          </div>
+        </header>
+        <iframe id="preview" title="E-mail personalizado" sandbox hidden></iframe>
+      </section>
+    </div>
+    <section class="panel history" aria-labelledby="history-heading">
+      <header class="panel-header"><h2 id="history-heading">Histórico de operações</h2></header>
+      <p id="history-empty">Nenhuma operação registrada.</p>
+      <ol id="history"></ol>
+    </section>
+  </main>
+</body>
+</html>
